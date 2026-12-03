@@ -84,6 +84,8 @@ export class BaseTask {
 
     extractLandmarks(result) {}
 
+    extractWorldLandmarks(result) {}
+
     async cleanup() {
         if (this.worker) {
             this.worker.postMessage({ type: 'CLEANUP' });
@@ -130,7 +132,8 @@ export class BaseTask {
                 const state = this.checkPreviousLandmarks();
                 this.setVideoWrapperBorderColor(state);
                 if (this.isRecording && state == this.detectionState['VISIBLE']) {
-                    this.recordedLandmarks.push({timestamp: timestamp, landmarks: this.extractLandmarks(result)})
+                    this.recordedLandmarks.push({timestamp: timestamp, landmarks: this.extractLandmarks(result),
+                        worldLandmarks: this.extractWorldLandmarks(result)})
                 }
                 this.isDetecting = false;
                 this.previousLandmarks = result;

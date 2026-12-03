@@ -98,4 +98,14 @@ export class BlazePoseTask extends BaseTask {
             return JSON.stringify(result.landmarks[0]);
         }
     }
+
+    extractWorldLandmarks(result) {
+        if (result.worldLandmarks.length < 1) {
+            console.log('Result does not have any world landmarks');
+            return '';
+        }
+        else {
+            return JSON.stringify(result.worldLandmarks[0]);
+        }
+    }
 }

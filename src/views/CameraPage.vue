@@ -47,6 +47,7 @@ import { BButton } from 'bootstrap-vue-next'
 import { useI18n } from 'vue-i18n'
 
 import { useFitnessStore } from '../components/states/fitness_data.js'
+import { constants } from '../components/constants/constants.js'
 
 
 const router = useRouter()
@@ -88,7 +89,7 @@ const startCamera = async () => {
         facingMode: isFaceCamera.value ? 'user' : 'environment',
         width: { min: 640, ideal: 1280, max: 2550 },
         height: { min: 480, ideal: 720, max: 1440 },
-        frameRate: {min: 5, ideal: 10, max: 15},
+        frameRate: {min: 5, ideal: constants.FPS, max: 60},
         resizeMode: 'crop-and-scale'
       }
     });

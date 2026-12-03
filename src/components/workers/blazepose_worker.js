@@ -1,5 +1,6 @@
 import { FilesetResolver, PoseLandmarker } from "@mediapipe/tasks-vision";
 import { BaseWorker } from './base_worker'
+import {constants} from '../constants/constants';
 
 class BlazePoseWorker extends BaseWorker {
   constructor() {
@@ -15,16 +16,29 @@ class BlazePoseWorker extends BaseWorker {
     eval?.(await response.text());
     delete vision.wasmLoaderPath;
     console.log('initializeTask before taskInstance init!');
+    const modelAssetPath = (() => {
+      switch (constants.blazeposeModel) {
+        case 'full':
+          return '/models/pose_landmarker_full.task';
+        case 'heavy':
+          return '/models/pose_landmarker_heavy.task';
+        default:
+          return '/models/pose_landmarker_full.task';
+      }
+    })();
     try {
       this.taskInstance = await PoseLandmarker.createFromOptions(
                 vision,
                 {
                 baseOptions: {
-                    modelAssetPath: '/models/pose_landmarker_full.task',
+                    modelAssetPath: modelAssetPath,
                     delegate: "GPU"
                 },
                 runningMode: 'VIDEO',
-                numPoses: 1
+                numPoses: 1,
+                minPosePresenceConfidence: constants.minPosePresenceConfidence,
+                minTrackingConfidence: constants.minTrackingConfidence,
+                minPoseDetectionConfidence: constants.minPoseDetectionConfidence
                 }
             );
     }
@@ -34,11 +48,14 @@ class BlazePoseWorker extends BaseWorker {
                 vision,
                 {
                 baseOptions: {
-                    modelAssetPath: '/models/pose_landmarker_full.task',
+                    modelAssetPath: modelAssetPath,
                     delegate: "CPU"
                 },
                 runningMode: 'VIDEO',
-                numPoses: 1
+                numPoses: 1,
+                minPosePresenceConfidence: constants.minPosePresenceConfidence,
+                minTrackingConfidence: constants.minTrackingConfidence,
+                minPoseDetectionConfidence: constants.minPoseDetectionConfidence
                 }
             );
     }
