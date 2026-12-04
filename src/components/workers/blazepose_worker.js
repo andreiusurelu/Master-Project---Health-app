@@ -21,7 +21,7 @@ class BlazePoseWorker extends BaseWorker {
         case 'full':
           return '/models/pose_landmarker_full.task';
         case 'heavy':
-          return 'https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Heavy/resolve/main/pose_landmarker_heavy.task';
+          return 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task';
         default:
           return '/models/pose_landmarker_full.task';
       }
