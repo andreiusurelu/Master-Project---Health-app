@@ -21,7 +21,7 @@ class BlazePoseWorker extends BaseWorker {
         case 'full':
           return '/models/pose_landmarker_full.task';
         case 'heavy':
-          return '/models/pose_landmarker_heavy.task';
+          return 'https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Heavy/resolve/main/pose_landmarker_heavy.task';
         default:
           return '/models/pose_landmarker_full.task';
       }
@@ -41,6 +41,7 @@ class BlazePoseWorker extends BaseWorker {
                 minPoseDetectionConfidence: constants.minPoseDetectionConfidence
                 }
             );
+      console.log('Model mounted on GPU!');
     }
     catch (error) {
       console.warn('Could not delegate to GPU on device');
