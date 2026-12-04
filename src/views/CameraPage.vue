@@ -97,6 +97,7 @@ const startCamera = async () => {
     videoRef.value.srcObject = stream;
 
     console.log('Camera used: ' + stream.getVideoTracks()[0].label);
+    alert('Camera used: ' + stream.getVideoTracks()[0].label);
 
     CameraSDK.initCanvas();
 
